@@ -1,0 +1,229 @@
+<!--
+  BaoNotes — index.html
+  Archivo principal HTML de la aplicación.
+  Contiene la estructura completa de la página: cabecera hero,
+  estadísticas, listado de notas, gráficos y footer.
+-->
+  
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <!-- Codificación de caracteres y compatibilidad con móviles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Descripción y autor para motores de búsqueda -->
+  <meta name="description" content="BaoNotes — Aplicación de notas con categorías y gráficos">
+  <meta name="author" content="Sergio de la Torre Torrente">
+
+  <!-- Título de la página -->
+  <title>BaoNotes — Aplicación de Notas</title>
+
+  <!-- Fuentes de Google Fonts:
+       - Outfit: fuente principal para texto y UI
+       - Fraunces: fuente serif para títulos y valores destacados -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== SECCIÓN HERO =====
+       Cabecera visual de la página. Incluye el logo, el subtítulo
+       y los botones de acción principales. Las formas (hs1-hs7) son
+       elementos decorativos animados que flotan en el fondo. -->
+  <section class="hero">
+
+    <!-- Figuras decorativas flotantes del fondo -->
+    <div class="hero-shape hs1"></div>
+    <div class="hero-shape hs2"></div>
+    <div class="hero-shape hs3"></div>
+    <div class="hero-shape hs4"></div>
+    <div class="hero-shape hs5"></div>
+    <div class="hero-shape hs6"></div>
+    <div class="hero-shape hs7"></div>
+
+    <!-- Contenido centrado del hero -->
+    <div class="hero-content">
+
+      <!-- Nombre de la app dividido en dos partes para aplicar colores distintos -->
+      <h1>
+        <span class="brand-bao">Bao</span><span class="brand-notes">Notes</span>
+      </h1>
+
+      <!-- Descripción breve de la aplicación -->
+      <p class="hero-sub">
+        Escribe, organiza y visualiza tus notas con categorías coloridas.<br>
+        Diseñado para mentes creativas que quieren orden con estilo.
+      </p>
+
+      <!-- Botones principales: crear nota y desplazarse al listado -->
+      <div class="hero-actions">
+
+        <!-- Botón para abrir el modal de creación de nota (llama a abrirModal en app.js) -->
+        <button class="btn btn-primary" onclick="abrirModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Crear nueva nota
+        </button>
+
+        <!-- Botón para hacer scroll suave hasta la sección de notas -->
+        <button class="btn btn-outline" onclick="document.getElementById('notesSection').scrollIntoView({behavior:'smooth'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+          Ver mis notas
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Ola SVG decorativa en la parte inferior del hero para hacer la transición suave -->
+    <svg class="hero-wave" viewBox="0 0 1440 120" fill="none" preserveAspectRatio="none">
+      <path d="M0 60C240 120 480 0 720 60C960 120 1200 0 1440 60V120H0V60Z" fill="var(--bg)"/>
+    </svg>
+
+  </section>
+
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="main">
+
+    <!-- ESTADÍSTICAS GLOBALES
+         Este div vacío se rellena dinámicamente desde JS con renderizarEstadisticas().
+         Muestra 4 tarjetas: total de notas, número de categorías, categoría más popular
+         y notas creadas hoy. -->
+    <section class="stats-section" id="statsSection"></section>
+
+    <!-- SECCIÓN DE NOTAS -->
+    <section id="notesSection">
+
+      <!-- Barra superior con título, contador, buscador y botón de nueva nota -->
+      <div class="toolbar">
+
+        <!-- Parte izquierda: título de sección y contador de notas visibles -->
+        <div class="toolbar-left">
+          <h2 class="section-title">Mis Notas</h2>
+          <!-- El texto de este span se actualiza desde renderizarNotas() en app.js -->
+          <span class="note-count" id="noteCount">0 notas</span>
+        </div>
+
+        <!-- Parte derecha: buscador y botón de nueva nota -->
+        <div class="toolbar-right">
+
+          <!-- Campo de búsqueda en tiempo real.
+               El evento oninput llama a renderizarNotas() cada vez que el usuario escribe. -->
+          <div class="search-wrapper">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Buscar notas..."
+              id="searchInput"
+              oninput="renderizarNotas()"
+            >
+          </div>
+
+          <!-- Botón secundario para crear nota (mismo efecto que el del hero) -->
+          <button class="btn btn-primary btn-sm" onclick="abrirModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Nueva
+          </button>
+
+        </div>
+      </div>
+
+      <!-- FILTROS POR CATEGORÍA
+           Botones tipo chip para filtrar las notas por categoría.
+           Cada botón llama a setFilter() en app.js con su categoría correspondiente.
+           El chip activo tiene la clase "active" que se gestiona desde JS. -->
+      <div class="filters">
+        <button class="filter-chip active" data-filter="Todas" onclick="setFilter('Todas')">Todas</button>
+        <button class="filter-chip" data-filter="Personal" onclick="setFilter('Personal')">
+          <span class="fdot" style="background:var(--cat-personal)"></span> Personal
+        </button>
+        <button class="filter-chip" data-filter="Trabajo" onclick="setFilter('Trabajo')">
+          <span class="fdot" style="background:var(--cat-trabajo)"></span> Trabajo
+        </button>
+        <button class="filter-chip" data-filter="Ideas" onclick="setFilter('Ideas')">
+          <span class="fdot" style="background:var(--cat-ideas)"></span> Ideas
+        </button>
+        <button class="filter-chip" data-filter="Urgente" onclick="setFilter('Urgente')">
+          <span class="fdot" style="background:var(--cat-urgente)"></span> Urgente
+        </button>
+        <button class="filter-chip" data-filter="Estudio" onclick="setFilter('Estudio')">
+          <span class="fdot" style="background:var(--cat-estudio)"></span> Estudio
+        </button>
+      </div>
+
+      <!-- GRID DE TARJETAS DE NOTAS
+           Este div vacío se rellena dinámicamente desde renderizarNotas() en app.js.
+           Cuando no hay notas muestra un estado vacío con un botón de crear. -->
+      <div class="notes-grid" id="notesGrid"></div>
+
+    </section>
+
+    <!-- SECCIÓN DE GRÁFICOS
+         Contiene dos gráficos que se renderizan desde app.js:
+         - barChart: gráfico de barras por categoría (renderizarBarras)
+         - donutChart: gráfico circular de distribución (renderizarDonut) -->
+    <section class="charts-section">
+      <div class="charts-header">
+        <h2>Estadísticas</h2>
+        <p>Visualiza cómo se distribuyen tus notas por categoría</p>
+      </div>
+      <div class="charts-grid">
+
+        <!-- Gráfico de barras: muestra el número de notas por categoría -->
+        <div class="chart-card">
+          <h3>Notas por categoría</h3>
+          <p class="cdesc">Número de notas en cada categoría</p>
+          <div class="bar-chart" id="barChart"></div>
+        </div>
+
+        <!-- Gráfico donut: muestra el porcentaje de cada categoría sobre el total -->
+        <div class="chart-card">
+          <h3>Distribución</h3>
+          <p class="cdesc">Porcentaje de cada categoría sobre el total</p>
+          <div class="donut-wrap" id="donutChart"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="app-footer">
+    <p>
+      <strong>BaoNotes</strong> — Prueba Técnica Aplicación de Notas &middot;
+      <a href="https://baobabsoluciones.es/" target="_blank" rel="noopener">Baobab Soluciones</a>
+    </p>
+    <p class="footer-tech">Desarrollado por Sergio de la Torre Torrente</p>
+  </footer>
+
+  <!-- Botón flotante para cambiar entre tema claro y oscuro.
+       El icono cambia entre 🌙 y ☀️ desde JS (aplicarTema / cambiarTema). -->
+  <button class="theme-toggle" id="themeToggle" onclick="cambiarTema()" title="Cambiar tema">🌙</button>
+
+  <!-- Contenedor donde JS inyecta el HTML del modal (crear/editar/confirmar/eliminar) -->
+  <div id="modalRoot"></div>
+
+  <!-- Contenedor donde JS añade las notificaciones toast temporales -->
+  <div class="toast-box" id="toastBox"></div>
+
+  <!-- Script principal de la aplicación (cargado al final para que el DOM esté listo) -->
+  <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1135 @@
+/*
+ * BaoNotes — styles.css
+ * Hoja de estilos principal de la aplicación.
+ 
+ * Índice:
+ *   1. Variables de color (tema claro)
+ *   2. Tema oscuro
+ *   3. Reset y estilos base
+ *   4. Hero (cabecera)
+ *   5. Botones
+ *   6. Contenido principal
+ *   7. Tarjetas de estadísticas
+ *   8. Barra de herramientas y buscador
+ *   9. Filtros de categoría
+ *  10. Tarjetas de notas
+ *  11. Estado vacío
+ *  12. Gráficos
+ *  13. Modal (crear / editar)
+ *  14. Notificaciones toast
+ *  15. Modal de confirmación
+ *  16. Footer
+ *  17. Responsive (media queries)
+*/
+
+/* =============================================
+   1. VARIABLES DE COLOR — TEMA CLARO
+   Todas las variables CSS que usa la app se
+   definen aquí. Cambiar un color aquí lo
+   actualiza en toda la aplicación.
+   ============================================= */
+
+:root {
+  /* Fondos */
+  --bg: #faf8f5;              /* Fondo general de la página */
+  --bg-warm: #f5f0ea;         /* Fondo secundario con tono cálido */
+  --bg-card: #ffffff;         /* Fondo de tarjetas y modales */
+
+  /* Bordes */
+  --border: #e8e2d9;          /* Borde estándar */
+  --border-light: #f0ebe4;    /* Borde suave para separadores */
+
+  /* Textos */
+  --text: #1a1612;            /* Texto principal */
+  --text-secondary: #5c544a;  /* Texto secundario */
+  --text-muted: #9b9286;      /* Texto apagado (labels, fechas) */
+  --text-dim: #c4bdb4;        /* Texto muy tenue (placeholders) */
+
+  /* Colores de acción */
+  --accent: #e67e22;          /* Color naranja principal (botones, énfasis) */
+  --accent-light: #f39c12;    /* Versión más clara del acento */
+  --danger: #e74c3c;          /* Color rojo para eliminar / errores */
+  --success: #27ae60;         /* Color verde para confirmaciones */
+
+  /* Bordes redondeados */
+  --radius: 16px;               /* Radio estándar */
+  --radius-xl: 24px;            /* Radio grande para tarjetas */
+
+  /* Colores de cada categoría */
+  --cat-personal: #9b59b6;
+  --cat-personal-light: #f3e8f9;    /* Fondo suave para etiquetas */
+  --cat-trabajo: #3498db;
+  --cat-trabajo-light: #e8f4fd;
+  --cat-ideas: #f39c12;
+  --cat-ideas-light: #fef5e7;
+  --cat-urgente: #e74c3c;
+  --cat-urgente-light: #fdeaea;
+  --cat-estudio: #2ecc71;
+  --cat-estudio-light: #e8faf0;
+}
+
+/* =============================================
+   2. TEMA OSCURO
+   Cuando el <html> tiene data-theme="dark",
+   estas variables sobreescriben las del tema claro.
+   El JS en app.js gestiona el cambio de atributo.
+   ============================================= */
+
+[data-theme="dark"] {
+  --bg: #111115;                /* Fondo general más oscuro para reducir la fatiga visual en entornos con poca luz */
+  --bg-warm: #1a1a20;         
+  --bg-card: #1e1e26;
+  --border: #2c2c38;
+  --border-light: #24242e;
+  --text: #eae8f0;              /* Texto principal claro para buen contraste sobre el fondo oscuro */
+  --text-secondary: #a9a4b4;
+  --text-muted: #706b7e;
+  --text-dim: #4a4658;
+  --accent: #f0932b;
+  --accent-light: #f6b93b;
+
+  /* En oscuro los fondos de categoría usan transparencia para que no queden demasiado claros */
+  --cat-personal-light: rgba(155, 89, 182, 0.15);
+  --cat-trabajo-light: rgba(52, 152, 219, 0.15);
+  --cat-ideas-light: rgba(243, 156, 18, 0.15);
+  --cat-urgente-light: rgba(231, 76, 60, 0.15);
+  --cat-estudio-light: rgba(46, 204, 113, 0.15);
+}
+
+/* =============================================
+   3. RESET Y ESTILOS BASE
+   Elimina márgenes y paddings por defecto del
+   navegador y establece el comportamiento global.
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* El tamaño incluye padding y borde */
+}
+
+html {
+  scroll-behavior: smooth; /* Scroll animado al hacer scroll por JS */
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden; /* Evita scroll horizontal accidental */
+  transition: background 0.4s ease, color 0.4s ease; /* Animación suave al cambiar tema */
+}
+
+/* =============================================
+   4. HERO — SECCIÓN DE CABECERA
+   Bloque superior con degradado, formas animadas,
+   título y botones de acción.
+   ============================================= */
+
+.hero {
+  position: relative;
+  background: linear-gradient(165deg, #fef9f3, #fdf2e9, #fae5d3, #f5cba7);
+  padding: 48px 24px 100px;
+  overflow: hidden;    /* Oculta las formas que se salen del contenedor */
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.4s ease;
+}
+
+/* Versión oscura del degradado del hero */
+[data-theme="dark"] .hero {
+  background: linear-gradient(165deg, #16131a, #1c1714, #211a12, #2a1f10);
+}
+
+/* Formas decorativas flotantes del fondo del hero */
+.hero-shape {
+  position: absolute;
+  opacity: 0.5;
+  animation: mover 12s ease-in-out infinite; /* Animación de flotación continua */
+}
+
+/* Posición y estilo individual de cada figura decorativa */
+.hs1 { width: 60px; height: 60px; background: rgba(230, 126, 34, 0.12); top: 18%; left: 7%;   border-radius: 18px; }
+.hs2 { width: 40px; height: 40px; background: rgba(52, 152, 219, 0.1);  top: 28%; right: 11%; border-radius: 50%;  animation-delay: -3s; }
+.hs3 { width: 80px; height: 20px; background: rgba(46, 204, 113, 0.1);  bottom: 35%; left: 14%;  border-radius: 10px; animation-delay: -6s; }
+.hs4 { width: 30px; height: 30px; background: rgba(155, 89, 182, 0.1);  top: 58%; right: 18%; border-radius: 6px;  animation-delay: -2s; }
+.hs5 { width: 50px; height: 50px; background: rgba(243, 156, 18, 0.08); top: 12%; right: 28%; border-radius: 50%;  animation-delay: -8s; }
+.hs6 { width: 24px; height: 24px; background: rgba(231, 76, 60, 0.08);  top: 45%; left: 22%;  border-radius: 50%;  animation-delay: -4s; }
+.hs7 { width: 36px; height: 36px; background: rgba(52, 152, 219, 0.06); bottom: 28%; right: 8%; border-radius: 12px; animation-delay: -7s; }
+
+/* Animación de flotación: sube y baja suavemente */
+@keyframes mover {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-15px); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2; /* Por encima de las formas decorativas */
+  text-align: center;
+  max-width: 700px;
+  animation: aparecer 0.8s ease forwards; /* Aparece con fade-in al cargar */
+}
+
+/* Animación de entrada del contenido del hero */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+/* "Bao" en color de texto normal */
+.hero h1 .brand-bao {
+  color: var(--text);
+}
+
+/* "Notes" con degradado naranja usando clip de texto */
+.hero h1 .brand-notes {
+  background: linear-gradient(135deg, var(--accent), #d35400);    
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin-bottom: 36px;
+  line-height: 1.7;
+}
+
+/* Contenedor de los botones del hero */
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap; /* En móvil los botones bajan a otra fila */
+}
+
+/* Ola SVG de transición entre el hero y el contenido principal */
+.hero-wave {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+/* =============================================
+   5. BOTONES
+   Estilos base y variantes de todos los botones
+   de la aplicación.
+   ============================================= */
+
+/* Estilo base compartido por todos los botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Botón principal: naranja con sombra */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #d35400);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(230, 126, 34, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(230, 126, 34, 0.35);
+}
+
+/* Botón secundario: transparente con borde */
+.btn-outline {
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+[data-theme="dark"] .btn-outline {         
+  background: rgba(30, 30, 38, 0.6);
+}
+
+.btn-outline:hover {
+  background: var(--bg-card);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Botón fantasma: sin fondo, solo texto */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.btn-ghost:hover {
+  background: rgba(230, 126, 34, 0.06);
+  color: var(--accent);
+}
+
+/* Modificadores de tamaño y forma */
+.btn-sm   { padding: 10px 20px; font-size: 14px; border-radius: 12px; }
+.btn-icon { padding: 12px; border-radius: 12px; }
+
+/* Botón de eliminar: rojo con sombra */
+.btn-danger-fill {
+  background: linear-gradient(135deg, var(--danger), #c0392b);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(231, 76, 60, 0.25);
+}
+
+.btn-danger-fill:hover {
+  transform: translateY(-2px);
+}
+
+/* Botón flotante para cambiar entre tema claro y oscuro */
+.theme-toggle {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 900;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+  border-color: var(--accent);
+}
+
+/* =============================================
+   6. CONTENIDO PRINCIPAL
+   Contenedor centrado que envuelve todo el
+   contenido debajo del hero.
+   ============================================= */
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  position: relative;
+  z-index: 5;
+}
+
+/* =============================================
+   7. TARJETAS DE ESTADÍSTICAS
+   Grid de 4 tarjetas en la parte superior del
+   contenido. Se superponen ligeramente al hero
+   con margin-top negativo.
+   ============================================= */
+
+/* Grid de 4 columnas para las tarjetas de estadísticas */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: -50px;   /* Sube sobre el hero para solaparse con la ola */
+  margin-bottom: 56px;
+}
+
+/* Tarjeta individual de estadística */
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(26, 22, 18, 0.06);
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 170px; /* Altura fija para que todas queden alineadas verticalmente */
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(26, 22, 18, 0.08);
+}
+
+/* Icono emoji dentro de la tarjeta */
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  font-size: 24px;
+}
+
+/* Número o texto grande de la tarjeta */
+.stat-value {
+  font-family: 'Fraunces', serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Versión más pequeña para cuando el valor es texto (ej: "Personal") */
+.stat-value.text-value {
+  font-size: 22px;
+}
+
+/* Etiqueta descriptiva bajo el valor */
+.stat-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* =============================================
+   8. BARRA DE HERRAMIENTAS Y BUSCADOR
+   Fila superior de la sección de notas con
+   título, contador, buscador y botón de nueva nota.
+   ============================================= */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap; /* En móvil se apila verticalmente */
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Título "Mis Notas" */
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Pastilla naranja con el número de notas visibles */
+.note-count {
+  padding: 4px 14px;
+  border-radius: 9999px;
+  background: rgba(230, 126, 34, 0.06);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Contenedor del buscador con el icono de lupa posicionado */
+.search-wrapper {
+  position: relative;
+  width: 260px;
+}
+
+/* Icono de lupa posicionado dentro del input */
+.search-wrapper svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  pointer-events: none; /* No interfiere con los clics en el input */
+}
+
+/* Input de búsqueda */
+.search-input {
+  width: 100%;
+  padding: 11px 16px 11px 42px; /* padding-left extra para el icono */
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15); /* Halo naranja al enfocar */
+}
+
+.search-input::placeholder {
+  color: var(--text-dim);
+}
+
+/* =============================================
+   9. FILTROS DE CATEGORÍA
+   Fila de botones para filtrar las notas por categoría.
+   ============================================= */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+/* Botón de filtro individual (estilo píldora) */
+.filter-chip {
+  padding: 10px 22px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-chip:hover {
+  border-color: var(--text-dim);
+  transform: translateY(-1px);
+}
+
+/* Estado activo: el filtro seleccionado actualmente */
+.filter-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(230, 126, 34, 0.06);
+}
+
+/* Punto de color que acompaña al nombre de la categoría */
+.fdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* =============================================
+   10. TARJETAS DE NOTAS
+   Diseño de la cuadrícula y de cada tarjeta individual.
+   ============================================= */
+
+/* Grid responsive: mínimo 320px por columna */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  margin-bottom: 64px;
+  min-height: 100px;
+}
+
+/* Tarjeta de nota individual */
+.note-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(26, 22, 18, 0.04);
+  transition: all 0.25s ease;
+  position: relative;
+  opacity: 0;
+  animation: entrarTarjeta 0.4s ease forwards; /* Aparece con animación al renderizarse */
+}
+
+.note-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(26, 22, 18, 0.1);
+  border-color: transparent;
+}
+
+/* Animación de entrada de cada tarjeta (baja desde arriba con fade) */
+@keyframes entrarTarjeta {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra de color en la parte superior de cada tarjeta según su categoría */
+.note-color-bar {
+  height: 6px;
+  width: 100%;
+}
+
+/* Un color distinto para cada categoría */
+.bar-Personal { background: var(--cat-personal); }
+.bar-Trabajo  { background: var(--cat-trabajo); }
+.bar-Ideas    { background: var(--cat-ideas); }
+.bar-Urgente  { background: var(--cat-urgente); }
+.bar-Estudio  { background: var(--cat-estudio); }
+
+/* Contenido interior de la tarjeta */
+.note-body {
+  padding: 24px 24px 20px;
+}
+
+/* Cabecera de la tarjeta: título y botones de acción */
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+/* Título de la nota */
+.note-title {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  flex: 1;
+}
+
+/* Botones de editar y eliminar: solo se ven al hacer hover sobre la tarjeta */
+.note-actions {
+  display: flex;
+  gap: 2px;
+  margin-left: 10px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.note-card:hover .note-actions {
+  opacity: 1;
+}
+
+/* Texto de la nota (truncado a 220 caracteres desde JS) */
+.note-content {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  word-break: break-word;
+}
+
+/* Pie de la tarjeta: etiqueta de categoría y fecha */
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Etiqueta de categoría (pastilla coloreada) */
+.note-cat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* Punto de color dentro de la etiqueta */
+.cdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* Color de fondo y texto para cada categoría */
+.cat-Personal { background: var(--cat-personal-light); color: var(--cat-personal); }
+.cat-Personal .cdot { background: var(--cat-personal); }
+.cat-Trabajo  { background: var(--cat-trabajo-light);  color: var(--cat-trabajo); }
+.cat-Trabajo  .cdot { background: var(--cat-trabajo); }
+.cat-Ideas    { background: var(--cat-ideas-light);    color: var(--cat-ideas); }
+.cat-Ideas    .cdot { background: var(--cat-ideas); }
+.cat-Urgente  { background: var(--cat-urgente-light);  color: var(--cat-urgente); }
+.cat-Urgente  .cdot { background: var(--cat-urgente); }
+.cat-Estudio  { background: var(--cat-estudio-light);  color: var(--cat-estudio); }
+.cat-Estudio  .cdot { background: var(--cat-estudio); }
+
+/* Fecha de última edición */
+.note-date {
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* =============================================
+   11. ESTADO VACÍO
+   Se muestra cuando no hay notas que mostrar,
+   ya sea porque no hay ninguna creada o porque
+   la búsqueda no devuelve resultados.
+   ============================================= */
+
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+}
+
+.empty-state h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+/* =============================================
+   12. GRÁFICOS
+   Sección de estadísticas visuales con un
+   gráfico de barras y un gráfico donut.
+   ============================================= */
+
+.charts-section {
+  margin-bottom: 64px;
+}
+
+.charts-header {
+  margin-bottom: 24px;
+}
+
+.charts-header h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.charts-header p {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* Grid de 2 columnas para los gráficos */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 24px;
+}
+
+/* Tarjeta contenedora de cada gráfico */
+.chart-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(26, 22, 18, 0.06);
+}
+
+.chart-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.chart-card .cdesc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* --- Gráfico de barras ---
+   Cada barra es un .bar-group con un valor, una pista y una etiqueta. */
+.bar-chart  { display: flex; align-items: flex-end; gap: 16px; height: 220px; padding-top: 10px; }
+.bar-group  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100%; justify-content: flex-end; }
+.bar-track  { width: 100%; max-width: 56px; background: var(--bg-warm); border-radius: 12px; position: relative; height: 100%; overflow: hidden; }
+.bar-fill   { position: absolute; bottom: 0; left: 0; right: 0; border-radius: 12px; transition: height 0.6s ease; min-height: 8px; }
+.bar-val    { font-size: 15px; font-weight: 700; color: var(--text); }
+.bar-lbl    { font-size: 12px; color: var(--text-muted); text-align: center; }
+
+/* --- Gráfico donut ---
+   Círculo SVG con arcos coloreados y una leyenda lateral. */
+.donut-wrap      { display: flex; align-items: center; gap: 36px; flex-wrap: wrap; justify-content: center; }
+.donut-svg-wrap  { position: relative; }
+.donut-svg       { width: 200px; height: 200px; }
+.donut-center    { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut-val       { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--text); }
+.donut-lbl       { font-size: 13px; color: var(--text-muted); }
+.donut-legend    { display: flex; flex-direction: column; gap: 14px; }
+.leg-item        { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+.leg-dot         { width: 12px; height: 12px; border-radius: 4px; }
+.leg-count       { font-weight: 700; color: var(--text); margin-left: auto; min-width: 24px; text-align: right; }
+.leg-pct         { font-size: 12px; color: var(--text-muted); min-width: 36px; }
+
+/* =============================================
+   13. MODAL (CREAR / EDITAR NOTA)
+   Ventana emergente que se superpone a la página.
+   El HTML se genera y destruye dinámicamente desde app.js.
+   ============================================= */
+
+/* Fondo oscuro semitransparente detrás del modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(26, 22, 18, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+[data-theme="dark"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* Caja blanca del modal */
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 36px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 24px 60px rgba(26, 22, 18, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea de color decorativa en la parte superior del modal */
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--cat-personal), var(--cat-trabajo));
+}
+
+/* Cabecera del modal: título y botón de cerrar */
+.modal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.modal-hdr h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Grupo de campo: label + input/textarea */
+.fg {
+  margin-bottom: 22px;
+}
+
+.fg label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+/* Estilos compartidos para input, textarea y select del modal */
+.fg input,
+.fg textarea,
+.fg select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.25s ease;
+  resize: vertical;
+}
+
+.fg input:focus,
+.fg textarea:focus,
+.fg select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(230, 126, 34, 0.15);
+  background: var(--bg-card);
+}
+
+.fg textarea {
+  min-height: 140px;
+  line-height: 1.6;
+}
+
+/* Opciones de categoría: botones visuales en lugar de un select */
+.cat-opts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Cada opción de categoría es un botón con círculo de color */
+.cat-opt {
+  flex: 1;
+  min-width: 90px;
+  padding: 12px 8px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cat-opt:hover { border-color: var(--text-dim); }
+.cat-opt.sel   { transform: scale(1.02); } /* La categoría seleccionada crece ligeramente */
+
+/* Círculo de color dentro del botón de categoría */
+.cat-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+}
+
+/* Botones de acción del modal (Cancelar / Guardar) */
+.modal-acts {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+/* =============================================
+   14. NOTIFICACIONES TOAST
+   Mensajes temporales que aparecen en la esquina
+   inferior derecha al crear, editar o eliminar notas.
+   ============================================= */
+
+/* Contenedor fijo en la esquina */
+.toast-box {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Toast individual */
+.toast {
+  padding: 16px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 12px 40px rgba(26, 22, 18, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Borde izquierdo de color según el tipo */
+.toast.ok  { border-left: 4px solid var(--success); }
+.toast.err { border-left: 4px solid var(--danger); }
+
+/* Icono circular del toast */
+.toast-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.toast.ok  .toast-ic { background: rgba(39, 174, 96, 0.12); color: var(--success); }
+.toast.err .toast-ic { background: rgba(231, 76, 60, 0.12);  color: var(--danger); }
+
+/* =============================================
+   15. MODAL DE CONFIRMACIÓN (ELIMINAR NOTA)
+   Cuadro de diálogo que pide confirmar antes
+   de borrar una nota de forma permanente.
+   ============================================= */
+
+/* Contenido centrado del modal de confirmación */
+.confirm-body {
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* Icono de papelera en un círculo rojo suave */
+.confirm-ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(231, 76, 60, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 28px;
+}
+
+.confirm-body p    { color: var(--text-secondary); font-size: 15px; margin-bottom: 6px; }
+.confirm-body .csub { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+
+/* Botones centrados del diálogo */
+.confirm-acts {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* =============================================
+   16. FOOTER
+   Pie de página con el nombre del proyecto y el autor.
+   ============================================= */
+
+.app-footer {
+  text-align: center;
+  padding: 20px 24px 32px;
+  color: var(--text-dim);
+  font-size: 13px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.app-footer strong { color: var(--text-muted); font-weight: 600; }
+.app-footer a      { color: var(--accent); text-decoration: none; font-weight: 600; }
+.app-footer a:hover { text-decoration: underline; }
+.footer-tech { margin-top: 6px; font-size: 12px; }
+
+/* =============================================
+   17. RESPONSIVE — MEDIA QUERIES
+   Ajustes para tabletas y móviles.
+   ============================================= */
+
+/* Tableta: las estadísticas pasan a 2 columnas */
+@media (max-width: 1024px) {
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Móvil grande: ajustes generales de layout */
+@media (max-width: 768px) {
+  .hero { padding: 36px 20px 80px; min-height: 380px; }
+  .hero h1 { font-size: 2.5rem; }
+  .main { padding: 0 16px 60px; }
+
+  .stats-section {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: -36px;
+    margin-bottom: 36px;
+  }
+
+  .stat-card  { padding: 20px 14px; }
+  .stat-value { font-size: 24px; height: 28px; }
+
+  /* Las notas se apilan en una sola columna */
+  .notes-grid   { grid-template-columns: 1fr; gap: 16px; }
+  .charts-grid  { grid-template-columns: 1fr; }
+
+  /* La barra de herramientas se apila verticalmente */
+  .toolbar       { flex-direction: column; align-items: stretch; }
+  .toolbar-right { width: 100%; flex-wrap: wrap; }
+  .search-wrapper { flex: 1; width: auto; min-width: 180px; }
+
+  /* Los botones de acción siempre visibles en móvil (no requieren hover) */
+  .note-actions { opacity: 1; }
+
+  .modal { padding: 24px; }
+  .section-title { font-size: 22px; }
+
+  /* Ocultar las figuras decorativas en móvil para mejorar rendimiento */
+  .hero-shape { display: none; }
+}
+
+/* Móvil pequeño: ajustes adicionales */
+@media (max-width: 480px) {
+  /* En pantallas muy pequeñas la última tarjeta ocupa todo el ancho */
+  .stats-section { grid-template-columns: 1fr 1fr; }
+  .stat-card:last-child { grid-column: 1 / -1; }
+
+  /* Los botones del hero se apilan en columna */
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+
+  /* Opciones de categoría más compactas */
+  .cat-opts { gap: 8px; }
+  .cat-opt  { min-width: 70px; padding: 10px 6px; font-size: 11px; }
+
+  /* Gráfico de barras más bajo */
+  .bar-chart { gap: 10px; height: 180px; }
+
+  .filters { gap: 6px; }
+  .filter-chip { padding: 8px 16px; font-size: 13px; }
+
+  /* Botón de tema más pequeño en móvil */
+  .theme-toggle { width: 44px; height: 44px; font-size: 18px; bottom: 16px; left: 16px; }
+}
+
+/* Clase utilitaria para ocultar elementos desde JS */
+.hidden {
+  display: none !important;
+}
